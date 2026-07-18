@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#dff5df" />
+  <meta name="description" content="A tiny birthday adventure for Jhazzee." />
+  <title>Jhazzee's Birthday Beauty Quest 💚</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="particles" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button id="homeBtn" class="icon-btn hidden" aria-label="Back to mission hub">⌂</button>
+    <div class="brand"><span>J</span> beauty quest</div>
+    <div class="audio-tools">
+      <button id="musicBtn" class="icon-btn" aria-label="Play music">♫</button>
+      <input id="volume" type="range" min="0" max="1" step=".05" value=".35" aria-label="Volume" />
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="landing" class="screen active">
+      <div class="hero-deco mirror"><span>✦</span></div>
+      <div class="hero-copy">
+        <span class="eyebrow">A tiny surprise for Jhazzee</span>
+        <h1>ogow <em>17</em> ka na</h1>
+        <p>We made you something as cute as you are.</p>
+        <button id="openBtn" class="primary-btn">Open surprise <span>♡</span></button>
+      </div>
+      <div class="vanity-tray" aria-hidden="true">
+        <span class="cosmetic lipstick">▥</span><span class="cosmetic">🧴</span>
+        <span class="cosmetic">🌷</span><span class="cosmetic">🎀</span>
+      </div>
+    </section>
+
+    <section id="question" class="screen">
+      <div class="card question-card">
+        <span class="mini-label">One very serious question</span>
+        <div class="face">૮ ˶ᵔ ᵕ ᵔ˶ ა</div>
+        <h2>Are you ready?</h2>
+        <p id="teaseText">Choose wisely, birthday girl.</p>
+        <div id="answerZone" class="answer-zone">
+          <button id="yesBtn" class="primary-btn">♥ Yes</button>
+          <button id="noBtn" class="soft-btn">♡ No</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="missions" class="screen">
+      <div class="mission-intro">
+        <span class="eyebrow">Birthday beauty quest</span>
+        <h2>Before unlocking<br />your birthday message…</h2>
+        <p>Complete these 3 tiny missions!</p>
+      </div>
+      <div id="missionGrid" class="mission-grid">
+        <button class="mission-card" data-game="catch">
+          <span class="game-number">01</span><span class="game-icon">💄</span>
+          <span><b>Makeup Catch</b><small>Collect 15 beauty treats</small></span>
+          <i class="status">Play →</i>
+        </button>
+        <button class="mission-card locked" data-game="flappy">
+          <span class="game-number">02</span><span class="game-icon">🪞</span>
+          <span><b>Flappy Beauty</b><small>Fly through the vanity</small></span>
+          <i class="status">Locked</i>
+        </button>
+        <button class="mission-card locked" data-game="memory">
+          <span class="game-number">03</span><span class="game-icon">🎀</span>
+          <span><b>Mirror Memory</b><small>Match the glam pairs</small></span>
+          <i class="status">Locked</i>
+        </button>
+      </div>
+      <button id="resetProgress" class="text-btn">Reset quest</button>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="game-shell">
+        <div class="game-heading">
+          <div><span id="gameKicker" class="mini-label">Game 01</span><h2 id="gameTitle">Makeup Catch</h2></div>
+          <div id="scorePill" class="score-pill">0 / 15</div>
+        </div>
+        <p id="gameInstructions" class="game-instructions"></p>
+        <div id="gameStage" class="game-stage"></div>
+        <div id="gameActions" class="game-actions"></div>
+      </div>
+    </section>
+
+    <section id="finale" class="screen">
+      <div class="final-card">
+        <div class="ribbon">birthday girl</div>
+        <div class="final-icons">🦋 ✨ 🌸</div>
+        <h2>HAPPY BIRTHDAY<br /><em>JHAZZEEEE!!!</em> 💚</h2>
+        <div class="love-note">
+          <p><strong>Lab ka namin so much.</strong></p>
+          <p>Thank you for always making everyone smile. We hope this little website makes your birthday extra special.</p>
+          <p>Stay pretty, stay kind, stay amazing.<br />Never change.</p>
+          <p class="signoff">We love you always. ♡</p>
+        </div>
+        <button id="replayBtn" class="primary-btn">Replay the magic ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <span class="modal-sparkle">✦</span>
+      <h3 id="modalTitle">EME LANG HAHAHA 😭</h3>
+      <p id="modalCopy">Okay sige, pwede ka nang mag-yes.</p>
+      <button id="modalBtn" class="primary-btn">YES NA TALAGA 💚</button>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <button class="secret secret-one" data-secret="You found lipstick! 💄">💄</button>
+  <button class="secret secret-two" data-secret="Mirror mirror, pinaka-pretty si Jhazzee ✨">🪞</button>
+  <button class="secret secret-three" data-secret="Green queen forever 💚">💚</button>
+  <script src="script.js"></script>
+</body>
+</html>
